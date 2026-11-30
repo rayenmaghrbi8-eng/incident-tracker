@@ -1,0 +1,37 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Tests unitaires
+        working-directory: backend
+        run: node --test
+
+  docker:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lancer toute l'application
+        run: |
+          cp .env.example .env
+          docker compose up -d --build
+      - name: Se connecter et lire l'API via le frontend
+        run: |
+          TOKEN=$(curl --fail --retry 20 --retry-delay 3 --retry-all-errors \
+            -H 'Content-Type: application/json' -d '{"username":"admin","password":"admin123"}' \
+            http://localhost:8080/api/auth/login | jq -r .token)
+          curl --fail -H "Authorization: Bearer $TOKEN" http://localhost:8080/api/incidents
+      - name: Logs
+        if: always()
+        run: docker compose logs
