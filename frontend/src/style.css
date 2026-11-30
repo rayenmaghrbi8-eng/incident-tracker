@@ -1,0 +1,69 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Inter, system-ui, sans-serif; background: #f4f6fb; color: #111827; font-size: 14px; }
+h1, h2, p { margin: 0; }
+input, select, textarea, button { font: inherit; }
+input, select, textarea { width: 100%; padding: 9px 12px; border: 1px solid #d1d5db; border-radius: 8px; background: #fff; }
+button { cursor: pointer; border-radius: 8px; padding: 9px 16px; border: 1px solid transparent; }
+:focus-visible { outline: 3px solid #818cf8; outline-offset: 1px; }
+label { display: grid; gap: 6px; font-weight: 600; }
+.primary { background: #4338ca; color: #fff; font-weight: 600; }
+.ghost { background: #fff; color: #374151; border-color: #d1d5db; padding: 6px 12px; }
+.danger { color: #b91c1c; }
+.link { background: none; color: #4338ca; }
+.error { background: #fee2e2; color: #991b1b; padding: 10px 12px; border-radius: 8px; }
+.brand { display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 700; }
+.brand span { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 8px; background: #f59e0b; color: #111827; }
+
+.login { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; }
+.login aside { background: linear-gradient(150deg, #1e1b4b, #4338ca); color: #fff; padding: 56px; display: flex; flex-direction: column; justify-content: center; gap: 20px; }
+.login aside h1 { font-size: 36px; line-height: 1.2; }
+.login aside p { color: #c7d2fe; font-size: 16px; }
+.login form { width: 100%; max-width: 360px; margin: auto; padding: 24px; display: grid; gap: 16px; }
+
+nav { background: #1e1b4b; color: #fff; padding: 12px 24px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.user { display: flex; align-items: center; gap: 10px; }
+.user em { font-style: normal; font-size: 12px; background: #3730a3; padding: 3px 10px; border-radius: 20px; }
+main { max-width: 1100px; margin: auto; padding: 28px 16px; display: grid; gap: 20px; }
+main header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+main header p { color: #6b7280; }
+
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.stats button { --c: #4338ca; background: #fff; text-align: left; padding: 16px; color: #4b5563; display: grid; border: 2px solid transparent; box-shadow: 0 1px 3px #0000001a; }
+.stats strong { font-size: 30px; color: var(--c); }
+.stats .nouveau { --c: #dc2626; } .stats .en_cours { --c: #b45309; } .stats .resolu { --c: #15803d; }
+.stats .active { border-color: var(--c); }
+
+.panel { background: #fff; border-radius: 12px; box-shadow: 0 1px 3px #0000001a; min-width: 0; }
+.toolbar { display: flex; gap: 12px; padding: 16px; flex-wrap: wrap; }
+.toolbar input { flex: 1; min-width: 200px; width: auto; }
+.toolbar select { width: auto; }
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 12px 16px; text-align: left; border-top: 1px solid #e5e7eb; vertical-align: middle; }
+th { background: #f9fafb; color: #6b7280; font-size: 12px; text-transform: uppercase; }
+td small { display: block; color: #6b7280; }
+.badge { padding: 3px 10px; border-radius: 20px; font-size: 12px; font-weight: 600; background: #e5e7eb; }
+.badge.haute { background: #fee2e2; color: #991b1b; }
+.badge.moyenne { background: #fef3c7; color: #92400e; }
+.status { width: 120px; font-weight: 600; }
+.status.nouveau { color: #b91c1c; background: #fef2f2; }
+.status.en_cours { color: #92400e; background: #fffbeb; }
+.status.resolu { color: #166534; background: #f0fdf4; }
+.actions { white-space: nowrap; } .actions button + button { margin-left: 8px; }
+.empty { padding: 32px; text-align: center; color: #6b7280; }
+
+.overlay { position: fixed; inset: 0; background: #11182799; display: grid; place-items: center; padding: 16px; overflow: auto; }
+.modal { background: #fff; width: 100%; max-width: 520px; border-radius: 14px; padding: 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.modal h2, .modal .error, .wide { grid-column: 1 / -1; }
+.buttons { display: flex; justify-content: flex-end; gap: 10px; }
+
+@media (max-width: 700px) {
+  .login { grid-template-columns: 1fr; }
+  .login aside { padding: 28px; } .login aside h1 { font-size: 24px; }
+  .stats { grid-template-columns: 1fr 1fr; }
+  nav { flex-wrap: wrap; } .user em { display: none; }
+}
+
+.badge.nouveau { background: #fee2e2; color: #991b1b; }
+.badge.en_cours { background: #fef3c7; color: #92400e; }
+.badge.resolu { background: #dcfce7; color: #166534; }
